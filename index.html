@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep the Tech</title>
+<base target="_blank">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, slapstick holiday mischief for staff PD
+   IDEA a decorated house rigged with harmless holiday traps; each day is a door to open
+   PICTURE night house with string lights, open front door, swinging paint-can trap, toy cars on the steps
+   COLOUR white ground, ink #2a1414, holiday red #b3122e, pine green #11693f, light-bulb gold
+   TYPE Luckiest Guy (display) + Nunito (text)
+   LAYOUT scene band with title in sky left, house right; doors grid; open-day panel; wheel beside winners; phone stacks text over scene */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1611);--card:light-dark(#ffffff,#15231b);--ink:light-dark(#2a1414,#fbeee8);--soft:light-dark(#6b4a44,#c9b3aa);--ice:light-dark(#eaf4ed,#183326);--blue:light-dark(#b3122e,#ff6b7d);--berry:light-dark(#11693f,#5fd38f);--pine:light-dark(#d99a00,#ffc94a);--line:light-dark(#ecd9d6,#2c4436)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,.disp{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;margin:0}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{margin:0 0 6px;font-size:19px}
+a{color:var(--blue)}
+.hero{position:relative;min-height:clamp(380px,48vw,620px);color:#fff;overflow:hidden;background:#11132e;display:flex;flex-direction:column}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;padding-top:clamp(28px,5vw,64px)}
+.hero .sub{font:800 clamp(15px,1.4vw,18px) Nunito,sans-serif;color:#ffc94a;margin:0 0 6px}
+.hero h1{font-size:clamp(40px,5vw,70px);max-width:13ch;color:#fff;text-shadow:4px 4px 0 #b3122e}
+.hero p{font-size:clamp(16px,1.5vw,18px);max-width:26em;margin:14px 0 0;color:#eef0ff}
+.swing{transform-origin:800px 318px;animation:swing 2.6s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@media(prefers-reduced-motion:reduce){.swing{animation:none;transform:rotate(-12deg)}}
+@media(min-width:701px){.hero .txt{padding-bottom:clamp(70px,9vw,130px)}}
+@media(max-width:700px){.hero svg{position:relative;inset:auto;height:280px;order:2}.hero .txt{padding-bottom:8px}.hero h1{max-width:none}}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:99px;font-weight:600;font-size:14px;white-space:nowrap}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
+.head p{margin:4px 0 0;color:var(--soft);max-width:40em}
+.doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.door{position:relative;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 12px 12px;cursor:pointer;min-height:132px;display:flex;flex-direction:column;gap:4px;transition:transform .15s,border-color .15s}
+.door:hover{transform:translateY(-3px);border-color:var(--blue)}
+.door:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.door[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+:root[data-theme=dark] .door[aria-pressed=true]{color:#0b1726}
+.door .n{font-family:"Luckiest Guy",Impact,sans-serif;font-size:36px;line-height:1}
+.door::after{content:"";position:absolute;right:12px;top:58%;width:9px;height:9px;border-radius:50%;background:var(--pine)}
+.door .d{font-size:13px;font-weight:600;opacity:.8}
+.door .p{font-weight:800;font-size:15px;margin-top:auto;line-height:1.2}
+.door .today{position:absolute;top:10px;right:10px;background:var(--berry);color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px}
+.door svg{position:absolute;top:12px;right:12px;width:22px;height:22px;opacity:.55}
+.panel{margin-top:22px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.panel .kick{color:var(--berry);font-weight:800;font-size:15px}
+.panel h2{font-size:clamp(36px,4.5vw,52px);margin:2px 0 8px}
+.lede{font-size:18px;margin:0 0 16px}
+.note{margin:6px 0 10px;color:var(--soft)}
+.extra{display:grid;gap:12px;margin-top:22px}
+.xcard{border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.xcard.cert{background:var(--ice);border-color:transparent}
+.xcard.tip{background:var(--card)}
+.xcard p{margin:0 0 10px}
+.xcard ul{margin:0 0 12px;padding-left:20px}
+.xcard li{margin-bottom:4px}
+.xcard .btn{min-height:40px;font-size:14px;padding:0 14px}
+.xk{font-weight:800;font-size:14px;color:var(--berry);margin-bottom:2px}
+.free{display:inline-block;background:var(--blue);color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;margin-left:4px}
+:root[data-theme=dark] .free{color:#0b1726}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--ice);border-radius:14px;margin-bottom:14px}
+.seg button{font:800 15px Nunito,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;text-align:left}
+.seg button small{display:block;font-weight:600;font-size:13px;opacity:.8}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{color:#0b1726}
+.seg button:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.trio{display:grid;gap:14px}
+.trio div{border-left:4px solid var(--pine);padding-left:12px}
+.trio div:nth-child(3){border-color:var(--berry)}
+.trio p{margin:0}
+.side{background:var(--ice);border-radius:14px;padding:18px}
+.side ol{margin:6px 0 4px;padding-left:22px}
+.side li{margin-bottom:6px}
+.phead,.chalbar{grid-column:1/-1}
+.phead h2{margin-bottom:0}
+.chalbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;background:#b3122e;color:#fff;border-radius:16px;padding:18px 22px;box-shadow:inset 0 0 0 3px #ffc94a}
+.chalbar svg{width:52px;height:52px}
+.clabel{font-family:"Luckiest Guy",Impact,sans-serif;font-size:clamp(20px,2.2vw,26px);color:#ffc94a;letter-spacing:.02em;line-height:1.1}
+.chalbar p{margin:4px 0 0;font-size:clamp(18px,1.8vw,21px);font-weight:800;line-height:1.35}
+.chalbar .btn{background:#fff;border-color:#fff;color:#b3122e;white-space:nowrap}
+.chalbar .btn:disabled{opacity:1;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.6);color:#fff}
+@media(max-width:640px){.chalbar{grid-template-columns:auto minmax(0,1fr);padding:16px}.chalbar svg{width:40px;height:40px}.chalbar .btns{grid-column:1/-1}}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:99px;font:800 15px Nunito,sans-serif;border:2px solid var(--blue);background:var(--blue);color:#fff;text-decoration:none;cursor:pointer}
+:root[data-theme=dark] .btn{color:#0b1726}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.red{background:var(--berry);border-color:var(--berry);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.prize{background:var(--ice)}
+.wheelgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.wheelbox{position:relative;max-width:520px;width:100%;margin:0 auto;aspect-ratio:1}
+.wheelbox canvas{width:100%;height:100%;display:block}
+.pointer{position:absolute;top:50%;right:-6px;transform:translateY(-50%);width:0;height:0;border-top:18px solid transparent;border-bottom:18px solid transparent;border-right:34px solid var(--berry);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.hub{position:absolute;inset:0;margin:auto;width:24%;height:24%;border-radius:50%;background:var(--card);border:4px solid var(--berry);display:grid;place-items:center;font:800 16px Nunito,sans-serif;color:var(--berry);cursor:pointer}
+.hub:disabled{cursor:default}
+.result{text-align:center;min-height:2.6em;margin-top:12px;font-size:20px}
+.result b{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;font-size:32px;color:var(--blue)}
+.ctrl{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+label{font-weight:800;display:block;margin-bottom:6px}
+textarea,select{width:100%;font:16px/1.4 Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:170px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.row select{width:auto;flex:1}
+.check{display:flex;gap:8px;align-items:center;font-weight:600}
+.check input{width:20px;height:20px}
+.small{font-size:14px;color:var(--soft)}
+.stack2{display:grid;gap:14px}
+.board{list-style:none;padding:0;margin:6px 0 0}
+.board li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.board .dn{font-weight:800;white-space:nowrap}
+.board .pr{color:var(--soft);font-size:14px}
+.board .wn{font-weight:800;color:var(--blue);text-align:right}
+.board .wait{color:var(--soft);font-size:14px;text-align:right;white-space:nowrap}
+.hub{line-height:1.1;text-align:center}
+.winners{list-style:none;padding:0;margin:8px 0 0}
+.winners li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.winners li span:first-child{font-weight:800;white-space:nowrap}
+.bonus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.stuff{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:2px}
+.stuff p{margin:0 0 10px}
+.stuff .tag{align-self:flex-start;background:var(--ice);color:var(--berry);font-weight:800;font-size:13px;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.stuff .try{font-style:italic;color:var(--soft)}
+@media(min-width:801px){.stuff.big{grid-column:span 2;grid-row:span 2}}
+@media(max-width:800px){.stuff.big{grid-column:1/-1}}
+.stuff .shot{width:100%;height:auto;border-radius:10px;border:1.5px solid var(--line);margin:0 0 10px}
+.stuff .keys{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 8px}
+.stuff .keys span{font-weight:700;margin-right:6px;min-width:9em}
+kbd{font:800 14px Nunito,sans-serif;background:var(--bg);border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:2px 8px}
+.stuff a{margin-top:auto;align-self:flex-start;font-weight:800;color:var(--blue)}
+.stuff .two{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 16px}
+.stuff .two a{margin-top:0}
+footer{background:#5e0b18;color:#fbe3e3}
+footer a{color:#fff}
+@media(max-width:1000px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){.panel,.wheelgrid{grid-template-columns:minmax(0,1fr)}.bonus{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.door{min-height:112px;padding:10px 8px}.door .n{font-size:32px}.door .p{font-size:13px}.door svg{display:none}.bonus{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="txt band" style="padding-top:clamp(28px,5vw,64px)">
+    <div class="wrap">
+      <p class="sub">12 Days of Holiday HiJinx 2026</p>
+      <h1>Keep the Tech, Ya Filthy Educators</h1>
+      <p>Mischief is loose in the house! Each school day a new door swings open with a quick tech tutorial for PAL-MAC educators: what the tool is, what it does, and when it's the right pick. Pull off the day's challenge to get your name on the prize wheel.</p>
+      <div class="pills"><span class="pill">Dec 10 – Dec 23, 2026</span><span class="pill">10 minutes a day</span><span class="pill">A prize for every day</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="days">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Pick a door, any door</h2><p>Behind every door is a tool we support, rigged with a quick tutorial. None of them are locked, so sneak back to any day you missed.</p></div>
+    </div>
+    <div class="doors" id="doors"></div>
+    <article class="panel" id="panel" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="band prize" id="wheel">
+  <div class="wrap">
+    <div class="head"><div><h2>The prize heist</h2><p>Pull off the day's challenge and your name goes on the wheel. We spin live at the end of each day and post who made off with the loot on the board.</p></div></div>
+    <div class="wheelgrid">
+      <div>
+        <div class="wheelbox"><canvas id="wc" width="1040" height="1040"></canvas><div class="pointer"></div><button class="hub" id="spin" type="button" disabled tabindex="-1">SPINS<br>DAILY</button></div>
+        <div class="result" id="result">Winners are spun live each school day and posted on the loot board.</div>
+      </div>
+      <div class="stack2">
+        <div class="ctrl">
+          <h3>The loot board</h3>
+          <p class="small" id="bstatus"></p>
+          <ol class="board" id="winners"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bonus">
+  <div class="wrap">
+    <h2>Stocking stuffers</h2>
+    <p style="color:var(--soft);margin:4px 0 0">Six quick tricks to make teaching run smoother, K–12.</p>
+    <div class="bonus">
+      <div class="stuff big"><span class="tag">Gemini</span><h3>Build your own classroom apps</h3><p>Open Canvas in Gemini and describe what you need. It builds a working tool you can put up on your board.</p><p class="pick">First, open the model menu next to <b>Ask Gemini</b> and choose <b>Code &amp; complex work</b>.</p><img class="shot" alt="Gemini model menu with Code and complex work highlighted" width="633" height="319" src="data:image/webp;base64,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"><p class="try">Try: "Make a 5-minute countdown timer with a snowy theme and a chime at the end."</p><a href="https://gemini.google.com">Open Gemini</a></div>
+      <div class="stuff"><span class="tag">Shortcut</span><h3>Bring back a closed tab</h3><p>Closed the tab you needed mid-lesson? One shortcut reopens it, and you can press it again to bring back earlier tabs.</p><p class="keys"><span>Chromebook &amp; PC</span> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></p><p class="keys"><span>Mac</span> <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></p></div>
+      <div class="stuff"><span class="tag">Google Vids</span><h3>Turn slides or a PDF into a video</h3><p>Start a new video in Google Vids from your existing Slides deck, or give it a Doc or PDF and let Gemini draft a video summary with narration you can edit.</p><a href="https://support.google.com/docs/answer/15577408?hl=en">Slides to Vids how-to</a></div>
+      <div class="stuff"><span class="tag">Gemini Notebook</span><h3>Chat with your own documents</h3><p>Add your unit plans, readings or slides to Gemini Notebook (NotebookLM), ask it questions, then make a narrated Video Overview to share with students.</p><a href="https://notebooklm.google.com">Open Gemini Notebook</a></div>
+      <div class="stuff"><span class="tag">Explore</span><h3>Play with Google Experiments</h3><p>Hundreds of free, creative web experiments in music, art, AI and coding. Great for brain breaks and STEAM lessons.</p><a href="https://experiments.withgoogle.com/experiments">Explore Experiments</a></div>
+      <div class="stuff"><span class="tag">Apple</span><h3>Become an Apple Teacher</h3><p>Earn free Apple Teacher badges at your own pace, then join free Today at Apple sessions at the Apple Store in Eastview Mall.</p><div class="two"><a href="https://www.apple.com/education/k12/apple-teacher/">Apple Teacher</a><a href="https://www.apple.com/today/eastview/">Eastview sessions</a></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p style="margin:0">More training lives on <a href="https://sites.google.com/palmaccsd.org/innovationresources/home">PAL-MAC Innovation Resources</a>. Questions: <a href="mailto:susan.grammatico@palmaccsd.org">susan.grammatico@palmaccsd.org</a> (Susan Grammatico)</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== WINNERS: type each day's winner between the quotes, then update the embed in Google Sites ===== */
+const WINNERS = [
+  "", // Day 1  - Classroom or Seesaw (Thu, Dec 10)
+  "", // Day 2  - Gemini AI Educator Series (Fri, Dec 11)
+  "", // Day 3  - Canva (Fri, Dec 11)
+  "", // Day 4  - Adobe Express (Mon, Dec 14)
+  "", // Day 5  - Book Creator (Tue, Dec 15)
+  "", // Day 6  - Kami (Wed, Dec 16)
+  "", // Day 7  - Edpuzzle (Thu, Dec 17)
+  "", // Day 8  - Google NotebookLM (Fri, Dec 18)
+  "", // Day 9  - Texthelp PDF Reader (Fri, Dec 18)
+  "", // Day 10 - ParentSquare (Mon, Dec 21)
+  "", // Day 11 - GoGuardian (Tue, Dec 22)
+  ""  // Day 12 - ClassLink (Wed, Dec 23)
+];
+/* ===== end of winners ===== */
+const ENTRY_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeVmXK-eyubQS2SpHdWe5np9Kfcb3aX8rUFPvquiKOqbSYgHw/viewform?usp=dialog"; // paste your Google Form link here to turn on the "Enter the drawing" buttons
+const T = "https://sites.google.com/palmaccsd.org/innovationresources/training-resources/";
+const DAYS = [
+ {door:"Classroom or Seesaw",date:"2026-12-10",note:"Choose the platform for the grade you teach. Both count for today's drawing.",variants:[
+  {tab:"I teach PreK–2",p:"Seesaw",grade:"PreK–2",slug:"seesaw",
+  is:"Our learning management system for PreK–2: a digital learning journal built for our youngest learners.",
+  does:"Students draw, record their voice, take photos and video to show learning. Families see the work and can leave comments.",
+  why:"It fits early grades better than Classroom: students who can't type yet can still respond, and families get a window into the classroom.",
+  steps:["Browse the activity library and search for a winter activity.","Add your own voice instructions with the record button.","Assign it and check the journal as responses arrive."],
+  chal:"Assign one activity that includes your recorded voice instructions.",
+  grow:{h:"Become a Seesaw Pioneer",p:"Seesaw Pioneers are educators who lead the way with Seesaw and share ideas with other teachers. See what's involved and how to apply.",links:[["How to become a Seesaw Pioneer","https://help.seesaw.me/hc/en-us/articles/205699205-Become-a-Seesaw-Pioneer"]]},
+  tips:[{h:"Reading Fluency Assessment activities",p:"Building a Reading Fluency Assessment activity only takes a few minutes. Before students record:",list:["Space students out around the room so the microphone doesn't pick up other voices.","Remind them not to cover the microphone with their hands while recording."],links:[["How to create a Reading Fluency activity","https://help.seesaw.me/hc/en-us/articles/42856267448333-How-to-create-Reading-Fluency-Assessment-Activities"]]}]},
+  {tab:"I teach grades 3–12",p:"Google Classroom",grade:"Grades 3–12",slug:"google-classroom",
+  is:"Our learning management system for grades 3–12: one home for assignments, materials, feedback and grades.",
+  does:"Post and schedule assignments, attach Docs that copy for every student, grade with rubrics, return feedback and run originality reports.",
+  why:"Pick it over a separate LMS because students already sign in with their Google account and every Workspace file plugs in with no extra logins.",
+  steps:["Open a class and choose Create, then Assignment.","Attach a Doc and set it to Make a copy for each student.","Add a rubric, then use the arrow next to Assign to choose Schedule."],
+  chal:"Schedule one post or assignment for the first day back in January.",
+  grow:{h:"Become a Google Certified Educator, Level 1",badge:"Free exam",p:"The Level 1 exam is free and the certification lasts 3 years. Work through Google's free training course, check the exam guide and task cards, then register and take the exam online.",links:[["Free training course","https://edu.exceedlms.com/student/path/1717537?locale=en"],["Exam guide","http://goo.gle/L1examguide"],["Task cards","https://services.google.com/fh/files/misc/google_certified_educator_level1_basic_tasks.pdf"],["Register for the exam","https://educertifications.google/registration/1?lang=en-US"]]},
+  tips:[{h:"Send Classroom grades to Schooltool",p:"Bring a Schooltool assignment over to Google Classroom so the grades from that one Classroom assignment update in Schooltool. The step-by-step sheet walks you through it.",links:[["Schooltool + Classroom steps","https://drive.google.com/file/d/1vjbrm94g4-uQXJWfktwV0KwqlHkQZYAk/view"]]}]}]},
+ {p:"Google AI Educator Series",door:"Gemini AI Educator Series",date:"2026-12-11",grade:"All educators",
+  link:"https://edu.google.com/intl/ALL_us/learning-center/google-ai-educator-series/",linkLabel:"Open the AI Educator Series",
+  extra:"https://docs.google.com/document/d/1X_7WW_M67jP8NlMMsmLNzCJ60nIVwScex3p-o_zKMmI/edit?usp=sharing",extraLabel:"Challenge details",
+  is:"A free, self-paced AI literacy program for educators, built by Google with ISTE+ASCD, that teaches you to use Gemini well.",
+  does:"Short K–12 modules of about 10–15 minutes cover AI foundations, teaching with Gemini by grade level, and everyday work like feedback and family communication. Each one ends with a short quiz and a digital badge.",
+  why:"Pick it over scattered AI videos: it was made for teachers, modules stack in any order, and the badges you earn can count toward continuing education credit through Google's partners.",
+  steps:["Open the AI Educator Series page in the Google for Education Learning Center.","Choose Earn your first badge and sign in with your school Google account.","Finish one module and pass its quiz to earn the badge."],
+  chal:"Earn your first AI Educator Series badge."},
+ {p:"Canva",date:"2026-12-11",grade:"All grades",slug:"canva",
+  is:"A design platform, free for K–12 schools, with thousands of education templates.",
+  does:"Make newsletters, posters, slides, worksheets and videos, and assign templates to students through Canva classes.",
+  why:"Pick it over Slides or Docs when looks matter: the templates, photos and brand kit make polished work quick for staff and students.",
+  steps:["Search templates for \"winter newsletter\".","Swap in your text and photos; drag elements from the sidebar.","Use Share to send a view link or download a PDF."],
+  chal:"Make a winter-themed newsletter, sign or slide and share the link."},
+ {p:"Adobe Express",date:"2026-12-14",grade:"All grades",slug:"adobe-express",
+  is:"Adobe's free-for-schools tool for quick graphics, short videos and animations.",
+  does:"Remove image backgrounds in one click, resize for any format, and animate a character that speaks with your recorded voice.",
+  why:"Pick it over Canva for the one-click quick actions and animated characters, both great for student voice projects.",
+  steps:["Choose Animate from audio from the quick actions.","Pick a character and background, then record a greeting.","Download the video or share the link."],
+  chal:"Animate a character that wishes your class a happy break."},
+ {p:"Book Creator",date:"2026-12-15",grade:"All grades",slug:"book-creator",
+  is:"A tool for making and publishing digital books with text, images, audio and video.",
+  does:"Students write, illustrate and narrate pages, collaborate on one class book, and publish to an online library.",
+  why:"Pick it over slides when the end product should feel like a real book that students and families can read and listen to.",
+  steps:["Create a library and a new book.","Add a page with text, a drawing and a voice recording.","Invite students to add their own pages, then publish."],
+  chal:"Start a class winter book and add the first page yourself."},
+ {p:"Kami",date:"2026-12-16",grade:"Grades 3–12",slug:"kami",
+  is:"A digital annotation tool that turns any PDF or worksheet into an interactive one.",
+  does:"Students type, draw, highlight and record voice or video answers right on the page. It connects with Google Classroom for assigning and returning.",
+  why:"Pick it over printing or retyping into a Doc: you keep the worksheet you already have and add read-aloud and voice tools.",
+  steps:["In Classroom, attach a PDF to a new assignment.","Choose Kami as the tool so each student gets a copy.","Leave voice feedback when you review the work."],
+  chal:"Turn one existing worksheet into a Kami assignment."},
+ {p:"Edpuzzle",date:"2026-12-17",grade:"All grades",slug:"edpuzzle",
+  is:"An interactive video tool that turns any video into a lesson.",
+  does:"Add questions and voice notes inside a video, stop students from skipping ahead, and see who watched and how they answered.",
+  why:"Pick it over posting a YouTube link when you need proof of viewing and quick checks for understanding.",
+  steps:["Search for a video or upload your own.","Add at least three questions at key moments.","Assign to a class and turn on Prevent skipping."],
+  chal:"Build one Edpuzzle with three embedded questions."},
+ {p:"Google NotebookLM",date:"2026-12-18",grade:"Staff first",slug:"google-notebook-lm",
+  is:"Google's AI research assistant that works only from the sources you give it.",
+  does:"Upload documents, slides or links, then ask questions, make study guides and FAQs, or generate an audio overview. Answers cite your sources.",
+  why:"Pick it over a general chatbot when accuracy matters: it stays grounded in your materials and shows where each answer came from. Follow district guidance for student use.",
+  steps:["Create a notebook and add a unit plan or reading.","Ask it for a study guide or key vocabulary list.","Click a citation number to check the source passage."],
+  chal:"Create a notebook from one unit and generate a study guide."},
+ {p:"Texthelp PDF Reader",date:"2026-12-18",grade:"All grades",slug:"text-help-pdf-reader",
+  is:"Texthelp's PDF reader (now called OrbitNote), which makes PDFs readable and markable for every learner.",
+  does:"Reads text aloud, lets students highlight and annotate, and helps with digital and scanned PDFs.",
+  why:"Pick it when accessibility is the goal: read-aloud and annotation tools support struggling readers without a separate worksheet.",
+  steps:["Open a PDF with the reader from Drive or Chrome.","Try read-aloud and highlighting.","Share the annotated file or show students the tools."],
+  chal:"Open one class PDF and try read-aloud with a student in mind."},
+ {p:"ParentSquare",date:"2026-12-21",grade:"All staff",slug:"parentsquare",
+  is:"Our communication platform for families, students, teachers and administrators.",
+  does:"Send posts and messages that families get by app, email or text, translated into their home language, with sign-ups and conference scheduling.",
+  why:"Pick it over personal email: automatic translation, one record of communication, and families choose how they're reached.",
+  steps:["Start a new post to your class.","Add a photo and schedule it to send later.","Check delivery stats once it has gone out."],
+  chal:"Schedule a winter break post to your families."},
+ {p:"GoGuardian",date:"2026-12-22",grade:"Grades 3–12",slug:"goguardian",
+  is:"Our virtual classroom management platform for student Chromebooks.",
+  does:"See student screens live, open or close tabs, send messages and set Scenes that limit browsing to approved sites.",
+  why:"Pick it to keep focus during device time without walking every row, and to share one screen with the class.",
+  steps:["Start a session for your class.","Create a Scene that allows only today's sites.","Use the screen view to check in and send a nudge."],
+  chal:"Create one Scene for a lesson you're teaching in January."},
+ {p:"ClassLink",date:"2026-12-23",grade:"All users",slug:"classlink",
+  is:"Our single sign-on launchpad: one login, every app.",
+  does:"Opens district apps without separate passwords, lets you organize apps into folders and auto-launch tabs at sign-in.",
+  why:"Pick it as the start of every device session: fewer forgotten passwords and less class time lost to logins.",
+  steps:["Sign in to ClassLink LaunchPad.","Drag your top apps into a folder.","Set the apps you use daily to launch automatically."],
+  chal:"Organize your LaunchPad and set one app to auto-launch."}
+];
+const fmt=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})};
+const now=new Date();const todayStr=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const flakeIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7.5h18V11H3zM12 7.5V20M12 7.5C10 3.5 6.5 4.5 7.5 7.5M12 7.5c2-4 5.5-3 4.5 0"/></svg>';
+
+/* scene: a decorated house at night, rigged for holiday hijinx */
+const sc=document.getElementById("scene");
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const BULBS=["#ff3b4e","#3ddc84","#ffc94a","#5ab8ff"];
+const bulbs=(x1,y1,x2,y2,n,sag)=>{let s=`<path d="M${x1} ${y1}Q${(x1+x2)/2} ${(y1+y2)/2+sag} ${x2} ${y2}" fill="none" stroke="#1b1b1b" stroke-width="2"/>`;for(let i=1;i<n;i++){const t=i/n,x=(1-t)*(1-t)*x1+2*(1-t)*t*(x1+x2)/2+t*t*x2,y=(1-t)*(1-t)*y1+2*(1-t)*t*((y1+y2)/2+sag)+t*t*y2,c=BULBS[i%4];s+=`<circle cx="${x}" cy="${y+6}" r="9" fill="${c}" opacity=".28"/><ellipse cx="${x}" cy="${y+6}" rx="4" ry="6" fill="${c}"/>`}return s};
+const win=(x,y,w,h)=>`<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" fill="#f3e6d0"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffd36b"/><rect x="${x}" y="${y+h*.55}" width="${w}" height="${h*.45}" fill="#f2b440"/><path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}" stroke="#f3e6d0" stroke-width="6"/>`;
+let svg=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0e28"/><stop offset="1" stop-color="#2d3478"/></linearGradient><pattern id="brick" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#9a2c22"/><path d="M0 0H40M0 10H40M10 0V10M30 10V20" stroke="#7a1f18" stroke-width="2"/></pattern></defs><rect width="1200" height="520" fill="url(#sky)"/>`;
+for(let i=0;i<80;i++)svg+=`<circle cx="${rnd()*1200}" cy="${rnd()*240}" r="${rnd()*1.5+.4}" fill="#fff" opacity="${.35+rnd()*.55}"/>`;
+svg+=`<circle cx="1120" cy="80" r="38" fill="#fdf6dc"/><circle cx="1136" cy="70" r="34" fill="#1a1d48"/>`;
+/* far snowy yard and trees */
+svg+=`<path d="M520 520Q540 420 700 410T1200 400V520z" fill="#c9d6f2"/>`;
+[[1120,410,.9],[1180,425,.6]].forEach(([x,y,s])=>svg+=`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-150L-50-60h18L-66 0h132L32-60h18z" fill="#0f4a32"/><path d="M0-150L-50-60h18L-66 0H0z" fill="#000" opacity=".18"/><path d="M0-150l-22 40 14-5zM-40-62l-18 20 16-4z" fill="#fff" opacity=".9"/></g>`);
+/* house */
+svg+=`<rect x="890" y="120" width="44" height="90" fill="url(#brick)"/><rect x="884" y="112" width="56" height="14" fill="#5a1610"/><path d="M884 112h56v-6c-10-6-46-6-56 0z" fill="#fff"/>`;
+svg+=`<rect x="580" y="230" width="440" height="220" fill="url(#brick)"/><rect x="580" y="230" width="440" height="220" fill="#000" opacity=".08"/>`;
+svg+=`<path d="M555 236L800 96 1045 236z" fill="#2b1a1a"/><path d="M800 96L1045 236h-26L800 112z" fill="#000" opacity=".25"/><path d="M555 236L800 96l245 140-10 4L800 108 565 240z" fill="#fff"/>`;
+svg+=`<circle cx="800" cy="178" r="30" fill="none" stroke="#11693f" stroke-width="14"/><circle cx="800" cy="178" r="30" fill="none" stroke="#1d8a55" stroke-width="5" stroke-dasharray="4 7"/><path d="M790 206l10-8 10 8-4 14-6-8-6 8z" fill="#b3122e"/>`;
+svg+=win(620,262,92,76)+win(888,262,92,76)+win(620,362,92,64)+win(888,362,92,64);
+/* open door with the trap */
+svg+=`<rect x="748" y="318" width="104" height="132" fill="#f3e6d0"/><rect x="758" y="326" width="84" height="124" fill="#2a1408"/><rect x="758" y="326" width="84" height="124" fill="#ffd36b" opacity=".18"/><path d="M758 326l-30 10v122l30-8z" fill="#11693f"/><circle cx="734" cy="394" r="4" fill="#ffc94a"/>`;
+svg+=`<g class="swing"><path d="M800 318V398" stroke="#d9c7a3" stroke-width="3"/><path d="M786 398q14-16 28 0" fill="none" stroke="#777" stroke-width="3"/><rect x="782" y="398" width="36" height="40" rx="3" fill="#cfd6dc"/><rect x="782" y="406" width="36" height="16" fill="#b3122e"/><path d="M782 398h36v4h-36z" fill="#8a949c"/><path d="M790 438q4 10 8 0" fill="#b3122e"/></g>`;
+/* string lights along the roof and eaves */
+svg+=bulbs(560,238,800,100,9,8)+bulbs(800,100,1040,238,9,8)+bulbs(580,232,1020,232,16,18);
+/* steps with toy cars and marbles */
+svg+=`<rect x="730" y="450" width="140" height="14" fill="#c9c2bc"/><rect x="712" y="464" width="176" height="14" fill="#b4aca5"/><rect x="694" y="478" width="212" height="14" fill="#9e968f"/>`;
+const car=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 0h26l-4-7h-14z" fill="${c}"/><rect x="-2" y="-1" width="30" height="7" rx="2" fill="${c}"/><circle cx="5" cy="7" r="3" fill="#222"/><circle cx="21" cy="7" r="3" fill="#222"/></g>`;
+svg+=car(752,442,"#3d7bff")+car(820,456,"#ffc94a")+car(720,470,"#1d8a55");
+[[790,474,"#5ab8ff"],[858,474,"#ff3b4e"],[870,488,"#3ddc84"],[760,488,"#ffc94a"],[842,446,"#c084fc"]].forEach(([x,y,c])=>svg+=`<circle cx="${x}" cy="${y}" r="4" fill="${c}"/><circle cx="${x-1.3}" cy="${y-1.3}" r="1.3" fill="#fff"/>`);
+/* front snow */
+svg+=`<path d="M0 470Q220 446 560 478Q690 488 694 492H906Q1000 470 1200 472V520H0z" fill="#fff"/>`;
+for(let i=0;i<40;i++)svg+=`<circle cx="${rnd()*1200}" cy="${rnd()*440}" r="${rnd()*2+1}" fill="#fff" opacity="${.4+rnd()*.5}"/>`;
+sc.innerHTML=svg;
+
+/* doors + panel */
+const doorsEl=document.getElementById("doors"),panel=document.getElementById("panel");
+let cur=Math.max(0,DAYS.findIndex(d=>d.date===todayStr));
+let vPick=1;try{const s=localStorage.getItem("tt26-band");if(s!==null)vPick=+s}catch(e){}
+const label=d=>d.door||d.p;
+const linkBtns=ls=>`<div class="btns">${ls.map(([t,u])=>`<a class="btn ghost" href="${esc(u)}">${esc(t)}</a>`).join("")}</div>`;
+const xcard=(c,cls,kick)=>`<div class="xcard ${cls}"><div class="xk">${kick}${c.badge?` <span class="free">${esc(c.badge)}</span>`:""}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p>${c.list?`<ul>${c.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${linkBtns(c.links)}</div>`;
+const extras=d=>d.grow?`<div class="extra">${xcard(d.grow,"cert","Level up")}</div>`:"";
+const tipCards=d=>d.tips?`<div class="extra">${d.tips.map(t=>xcard(t,"tip","HiJinx tip")).join("")}</div>`:"";
+const drawDoors=()=>{doorsEl.innerHTML=DAYS.map((d,i)=>`<button class="door" type="button" data-i="${i}" aria-pressed="${i===cur}">${d.date===todayStr?'<span class="today">Today</span>':flakeIcon}<span class="n">${i+1}</span><span class="d">${fmt(d.date)}</span><span class="p">${esc(label(d))}</span></button>`).join("")};
+const drawPanel=()=>{const day=DAYS[cur],d=day.variants?{...day,...day.variants[vPick]}:day;
+ const entry=ENTRY_FORM?`<a class="btn red" href="${esc(ENTRY_FORM)}">Enter the drawing</a>`:`<button class="btn red" type="button" disabled>Entry form opens ${fmt(d.date)}</button>`;
+ const tabs=day.variants?`<p class="note">${esc(day.note)}</p><div class="seg" role="group" aria-label="Choose your grade band">${day.variants.map((v,j)=>`<button type="button" data-v="${j}" aria-pressed="${j===vPick}">${esc(v.tab)}<small>${esc(v.p)}</small></button>`).join("")}</div>`:"";
+ const links=`<a class="btn ghost" href="${esc(d.link||T+d.slug)}">${esc(d.linkLabel||"Full "+d.p+" training")}</a>${d.extra?`<a class="btn ghost" href="${esc(d.extra)}">${esc(d.extraLabel)}</a>`:""}`;
+ panel.innerHTML=`<header class="phead"><div class="kick">Day ${cur+1} · ${fmt(d.date)} · ${esc(d.grade)}</div>${tabs}<h2>${esc(d.p)}</h2></header>
+ <section class="chalbar" aria-label="Today's challenge"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="20" width="34" height="22" rx="2" fill="#fff"/><rect x="4" y="13" width="40" height="9" rx="2" fill="#ffc94a"/><rect x="21" y="13" width="6" height="29" fill="#ffc94a"/><path d="M24 13c-4-9-13-7-10-1 1 2 6 2 10 1zm0 0c4-9 13-7 10-1-1 2-6 2-10 1z" fill="none" stroke="#ffc94a" stroke-width="3"/></svg><div class="ctext"><div class="clabel">Day ${cur+1} HiJinx challenge</div><p>${esc(d.chal)}</p></div><div class="btns">${entry}</div></section>
+ <div><p class="lede">${esc(d.is)}</p>
+ <div class="trio"><div><h3>What it does</h3><p>${esc(d.does)}</p></div><div><h3>Why pick it</h3><p>${esc(d.why)}</p></div></div>
+ <div class="btns" style="margin-top:18px">${links}</div>${extras(d)}</div>
+ <aside class="side"><h3>Pull it off in 3 steps</h3><ol>${d.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${tipCards(d)}
+ <div class="btns" style="margin-top:14px"><button class="btn ghost" type="button" id="prev" ${cur===0?"disabled":""}>Previous day</button><button class="btn ghost" type="button" id="next" ${cur===11?"disabled":""}>Next day</button></div></aside>`;
+ document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);
+ panel.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{vPick=+b.dataset.v;try{localStorage.setItem("tt26-band",vPick)}catch(e){}drawPanel()});};
+const go=(i,scroll=true)=>{cur=Math.min(11,Math.max(0,i));drawDoors();drawPanel();try{history.replaceState(null,"","#day-"+(cur+1))}catch(e){}if(scroll)panel.scrollIntoView({behavior:"smooth",block:"nearest"})};
+doorsEl.addEventListener("click",e=>{const b=e.target.closest(".door");if(b)go(+b.dataset.i)});
+const fromHash=()=>{const m=location.hash.match(/^#day-(\d+)$/);if(m)go(+m[1]-1,false)};
+window.addEventListener("hashchange",fromHash);
+drawDoors();drawPanel();fromHash();
+
+/* decorative wheel + winners board */
+const cv=document.getElementById("wc"),ctx=cv.getContext("2d"),wl=document.getElementById("winners"),bst=document.getElementById("bstatus");
+const COLS=["#b3122e","#11693f","#8a0f24","#1d8a55","#c2410c","#0b4d2e"];
+const drawWheel=()=>{const n=DAYS.map((d,i)=>"Day "+(i+1)),W=cv.width,R=W/2-10,seg=2*Math.PI/n.length;ctx.clearRect(0,0,W,W);ctx.save();ctx.translate(W/2,W/2);
+ n.forEach((nm,i)=>{const a=i*seg;ctx.fillStyle=COLS[i%COLS.length];ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,R,a,a+seg);ctx.closePath();ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.stroke();
+  ctx.save();ctx.rotate(a+seg/2);ctx.fillStyle="#fff";ctx.textAlign="right";ctx.textBaseline="middle";ctx.font="800 44px Nunito, sans-serif";ctx.fillText(nm,R-28,0);ctx.restore()});
+ ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.lineWidth=12;ctx.strokeStyle="#fff";ctx.stroke();ctx.restore()};
+const won=WINNERS.map(w=>String(w||"").trim());
+wl.innerHTML=DAYS.map((d,i)=>`<li><span class="dn">Day ${i+1}</span><span class="pr">${esc(label(d))}</span>${won[i]?`<span class="wn">${esc(won[i])}</span>`:`<span class="wait">${fmt(d.date)}</span>`}</li>`).join("");
+const c=won.filter(Boolean).length;bst.textContent=c?`${c} of 12 prizes claimed so far.`:"No winners yet. The first spin is Thu, Dec 10.";
+drawWheel();document.fonts?.ready.then(drawWheel);
+}
+</script>
+</body>
+</html>
