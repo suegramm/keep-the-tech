@@ -280,14 +280,17 @@ const DAYS = [
   is:"A free, self-paced AI literacy program for educators, built by Google with ISTE+ASCD, that teaches you to use Gemini well.",
   does:"Short K–12 modules of about 10–15 minutes cover AI foundations, teaching with Gemini by grade level, and everyday work like feedback and family communication. Each one ends with a short quiz and a digital badge.",
   why:"Pick it over scattered AI videos: it was made for teachers, modules stack in any order, and the badges you earn can count toward continuing education credit through Google's partners.",
-  steps:["Open the AI Educator Series page in the Google for Education Learning Center.","Choose Earn your first badge and sign in with your school Google account.","Finish one module and pass its quiz to earn the badge."],
-  chal:"Earn your first AI Educator Series badge."},
+  steps:["Open the AI Educator Series page in the Google for Education Learning Center.","Choose Earn your first badge and sign in with your school Google account.","Finish one module, then answer the questions at the end. On question 4, enter Google Trainer ID 4071."],
+  chal:"Earn your first AI Educator Series badge, and enter Google Trainer ID 4071 on question 4 at the end of the training.",
+  grow:{kick:"Bonus loot",h:"Win Google swag",badge:"Free swag",p:"After you earn your badge, fill out Google's Badge-a-thon swag form with your name, the session you finished and the link to your new badge. The first 75 submissions each month through December 2026 get a limited-edition Google swag item, pending approval. The form asks you to confirm you're allowed to accept a gift worth about $25, so check district gift guidelines first.",links:[["Google swag form","https://docs.google.com/forms/d/e/1FAIpQLSdO7I6W18BLQYMXPNOqUAtuYlvVAklJolUlAt0Ce7yoZhhPqA/viewform"]]},
+  tips:[{h:"Enter Trainer ID 4071",p:"Each training on Google's AI Educator Series site ends with a few questions. On question 4, enter Google Trainer ID 4071 so your badge is connected to our district's training.",list:["Use it for every training you finish, not just your first badge."],links:[["Open the AI Educator Series","https://edu.google.com/intl/ALL_us/learning-center/google-ai-educator-series/"]]}]},
  {p:"Canva",date:"2026-12-11",grade:"All grades",slug:"canva",
   is:"A design platform, free for K–12 schools, with thousands of education templates.",
   does:"Make newsletters, posters, slides, worksheets and videos, and assign templates to students through Canva classes.",
   why:"Pick it over Slides or Docs when looks matter: the templates, photos and brand kit make polished work quick for staff and students.",
   steps:["Search templates for \"winter newsletter\".","Swap in your text and photos; drag elements from the sidebar.","Use Share to send a view link or download a PDF."],
-  chal:"Make a winter-themed newsletter, sign or slide and share the link."},
+  chal:"Make a winter-themed newsletter, sign or slide and share the link.",
+  grow:{h:"Earn Canva Design School certificates",p:"Commit to more training: Canva's Design School has self-paced courses you can finish for a certificate, from design basics to teaching with Canva.",links:[["Browse courses with certificates","https://www.canva.com/design-school?types=COURSE&hasCertification=true"]]}},
  {p:"Adobe Express",date:"2026-12-14",grade:"All grades",slug:"adobe-express",
   is:"Adobe's free-for-schools tool for quick graphics, short videos and animations.",
   does:"Remove image backgrounds in one click, resize for any format, and animate a character that speaks with your recorded voice.",
@@ -392,7 +395,7 @@ let cur=(()=>{const t=DAYS.findIndex(d=>d.date===todayStr);if(t>=0)return t;let 
 let vPick=1;try{const s=localStorage.getItem("tt26-band");if(s!==null)vPick=+s}catch(e){}
 const label=d=>d.door||d.p;
 const linkBtns=ls=>`<div class="btns">${ls.map(([t,u])=>`<a class="btn ghost" href="${esc(u)}">${esc(t)}</a>`).join("")}</div>`;
-const xcard=(c,cls,kick)=>`<div class="xcard ${cls}"><div class="xk">${kick}${c.badge?` <span class="free">${esc(c.badge)}</span>`:""}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p>${c.list?`<ul>${c.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${linkBtns(c.links)}</div>`;
+const xcard=(c,cls,kick)=>`<div class="xcard ${cls}"><div class="xk">${esc(c.kick||kick)}${c.badge?` <span class="free">${esc(c.badge)}</span>`:""}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p>${c.list?`<ul>${c.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${linkBtns(c.links)}</div>`;
 const extras=d=>d.grow?`<div class="extra">${xcard(d.grow,"cert","Level up")}</div>`:"";
 const tipCards=d=>d.tips?`<div class="extra">${d.tips.map(t=>xcard(t,"tip","HiJinx tip")).join("")}</div>`:"";
 const lockIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
