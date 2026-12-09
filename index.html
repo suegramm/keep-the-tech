@@ -51,6 +51,15 @@ a{color:var(--blue)}
 .door .p{font-weight:800;font-size:15px;margin-top:auto;line-height:1.2}
 .door .today{position:absolute;top:10px;right:10px;background:var(--berry);color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px}
 .door svg{position:absolute;top:12px;right:12px;width:22px;height:22px;opacity:.55}
+.door.locked{background:repeating-linear-gradient(135deg,var(--card) 0 12px,var(--ice) 12px 24px);border-style:dashed;color:var(--soft)}
+.door.locked .p{font-weight:600}
+.door.locked[aria-pressed=true]{background:var(--soft);border-color:var(--soft);color:#fff}
+.door.locked::after{display:none}
+.lockedp{grid-column:1/-1;text-align:center;padding:12px 0}
+.lockedp .btns{justify-content:center}
+.lockedp .lede{max-width:34em;margin:8px auto 0}
+.bigLock{width:72px;height:72px;margin:10px auto 6px;color:var(--blue)}
+.bigLock svg{width:100%;height:100%}
 .panel{margin-top:22px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
 .panel .kick{color:var(--berry);font-weight:800;font-size:15px}
 .panel h2{font-size:clamp(36px,4.5vw,52px);margin:2px 0 8px}
@@ -164,7 +173,7 @@ footer a{color:#fff}
 <section class="band" id="days">
   <div class="wrap">
     <div class="head">
-      <div><h2>Pick a door, any door</h2><p>Behind every door is a tool we support, rigged with a quick tutorial. None of them are locked, so sneak back to any day you missed.</p></div>
+      <div><h2>Pick a door, any door</h2><p>Behind every door is a tool we support, rigged with a quick tutorial. A new door unlocks each school day, and doors you missed stay open so you can sneak back and catch up.</p></div>
     </div>
     <div class="doors" id="doors"></div>
     <article class="panel" id="panel" aria-live="polite"></article>
@@ -230,7 +239,22 @@ const WINNERS = [
   ""  // Day 12 - ClassLink (Wed, Dec 23)
 ];
 /* ===== end of winners ===== */
-const ENTRY_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeVmXK-eyubQS2SpHdWe5np9Kfcb3aX8rUFPvquiKOqbSYgHw/viewform?usp=dialog"; // paste your Google Form link here to turn on the "Enter the drawing" buttons
+/* ===== ENTRY FORMS: paste each day's Google Form link between the quotes ===== */
+const FORMS = [
+  "https://docs.google.com/forms/d/e/1FAIpQLSeVmXK-eyubQS2SpHdWe5np9Kfcb3aX8rUFPvquiKOqbSYgHw/viewform?usp=dialog", // Day 1  - Classroom or Seesaw (Thu, Dec 10)
+  "", // Day 2  - Gemini AI Educator Series (Fri, Dec 11)
+  "", // Day 3  - Canva (Fri, Dec 11)
+  "", // Day 4  - Adobe Express (Mon, Dec 14)
+  "", // Day 5  - Book Creator (Tue, Dec 15)
+  "", // Day 6  - Kami (Wed, Dec 16)
+  "", // Day 7  - Edpuzzle (Thu, Dec 17)
+  "", // Day 8  - Google NotebookLM (Fri, Dec 18)
+  "", // Day 9  - Texthelp PDF Reader (Fri, Dec 18)
+  "", // Day 10 - ParentSquare (Mon, Dec 21)
+  "", // Day 11 - GoGuardian (Tue, Dec 22)
+  ""  // Day 12 - ClassLink (Wed, Dec 23)
+];
+/* ===== end of entry forms ===== */
 const T = "https://sites.google.com/palmaccsd.org/innovationresources/training-resources/";
 const DAYS = [
  {door:"Classroom or Seesaw",date:"2026-12-10",note:"Choose the platform for the grade you teach. Both count for today's drawing.",variants:[
@@ -359,16 +383,24 @@ sc.innerHTML=svg;
 
 /* doors + panel */
 const doorsEl=document.getElementById("doors"),panel=document.getElementById("panel");
-let cur=Math.max(0,DAYS.findIndex(d=>d.date===todayStr));
+const PREVIEW=/preview/.test(location.hash);
+const state=i=>DAYS[i].date>todayStr?"locked":DAYS[i].date===todayStr?"today":"past";
+const isOpen=i=>PREVIEW||state(i)!=="locked";
+let cur=(()=>{const t=DAYS.findIndex(d=>d.date===todayStr);if(t>=0)return t;let last=0;DAYS.forEach((d,i)=>{if(d.date<todayStr)last=i});return last})();
 let vPick=1;try{const s=localStorage.getItem("tt26-band");if(s!==null)vPick=+s}catch(e){}
 const label=d=>d.door||d.p;
 const linkBtns=ls=>`<div class="btns">${ls.map(([t,u])=>`<a class="btn ghost" href="${esc(u)}">${esc(t)}</a>`).join("")}</div>`;
 const xcard=(c,cls,kick)=>`<div class="xcard ${cls}"><div class="xk">${kick}${c.badge?` <span class="free">${esc(c.badge)}</span>`:""}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p>${c.list?`<ul>${c.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${linkBtns(c.links)}</div>`;
 const extras=d=>d.grow?`<div class="extra">${xcard(d.grow,"cert","Level up")}</div>`:"";
 const tipCards=d=>d.tips?`<div class="extra">${d.tips.map(t=>xcard(t,"tip","HiJinx tip")).join("")}</div>`:"";
-const drawDoors=()=>{doorsEl.innerHTML=DAYS.map((d,i)=>`<button class="door" type="button" data-i="${i}" aria-pressed="${i===cur}">${d.date===todayStr?'<span class="today">Today</span>':flakeIcon}<span class="n">${i+1}</span><span class="d">${fmt(d.date)}</span><span class="p">${esc(label(d))}</span></button>`).join("")};
+const lockIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const drawDoors=()=>{doorsEl.innerHTML=DAYS.map((d,i)=>{const st=state(i),open=isOpen(i);return `<button class="door${open?"":" locked"}" type="button" data-i="${i}" aria-pressed="${i===cur}" aria-label="Day ${i+1}${open?": "+esc(label(d)):", locked until "+fmt(d.date)}">${st==="today"?'<span class="today">Today</span>':open?flakeIcon:lockIcon}<span class="n">${i+1}</span><span class="d">${fmt(d.date)}</span><span class="p">${open?esc(label(d)):"Locked"}</span></button>`}).join("")};
 const drawPanel=()=>{const day=DAYS[cur],d=day.variants?{...day,...day.variants[vPick]}:day;
- const entry=ENTRY_FORM?`<a class="btn red" href="${esc(ENTRY_FORM)}">Enter the drawing</a>`:`<button class="btn red" type="button" disabled>Entry form opens ${fmt(d.date)}</button>`;
+ const nav=`<div class="btns" style="margin-top:14px"><button class="btn ghost" type="button" id="prev" ${cur===0?"disabled":""}>Previous day</button><button class="btn ghost" type="button" id="next" ${cur===11?"disabled":""}>Next day</button></div>`;
+ if(!isOpen(cur)){panel.innerHTML=`<div class="lockedp"><div class="kick">Day ${cur+1} · ${fmt(d.date)}</div><div class="bigLock">${lockIcon}</div><h2>No peeking!</h2><p class="lede">This door is still booby-trapped. It swings open on <b>${fmt(d.date)}</b> with a new tutorial, a new challenge and a new shot at the prize wheel.</p>${nav}</div>`;
+  document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);return}
+ const st=state(cur),form=(FORMS[cur]||"").trim();
+ const entry=st==="today"?(form?`<a class="btn red" href="${esc(form)}">Enter today's drawing</a>`:`<button class="btn red" type="button" disabled>Entry form coming soon</button>`):st==="past"?`<button class="btn red" type="button" disabled>Entries closed for Day ${cur+1}</button>`:`<button class="btn red" type="button" disabled>Entries open ${fmt(d.date)}</button>`;
  const tabs=day.variants?`<p class="note">${esc(day.note)}</p><div class="seg" role="group" aria-label="Choose your grade band">${day.variants.map((v,j)=>`<button type="button" data-v="${j}" aria-pressed="${j===vPick}">${esc(v.tab)}<small>${esc(v.p)}</small></button>`).join("")}</div>`:"";
  const links=`<a class="btn ghost" href="${esc(d.link||T+d.slug)}">${esc(d.linkLabel||"Full "+d.p+" training")}</a>${d.extra?`<a class="btn ghost" href="${esc(d.extra)}">${esc(d.extraLabel)}</a>`:""}`;
  panel.innerHTML=`<header class="phead"><div class="kick">Day ${cur+1} · ${fmt(d.date)} · ${esc(d.grade)}</div>${tabs}<h2>${esc(d.p)}</h2></header>
