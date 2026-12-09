@@ -60,6 +60,21 @@ a{color:var(--blue)}
 .lockedp .lede{max-width:34em;margin:8px auto 0}
 .bigLock{width:72px;height:72px;margin:10px auto 6px;color:var(--blue)}
 .bigLock svg{width:100%;height:100%}
+.feature{grid-column:1/-1;border-top:2px dashed var(--line);padding-top:24px;margin-top:4px}
+.fhead h2{font-size:clamp(30px,3.6vw,42px);margin:2px 0 14px}
+.fimg{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:22px;background:#111}
+.fcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(18px,3vw,40px)}
+.fsteps{margin:6px 0 10px;padding-left:22px}
+.fsteps li{margin-bottom:8px}
+.fdone{font-weight:800;color:var(--blue);margin:0 0 18px}
+.fsecure{background:var(--ice);border-radius:14px;padding:16px}
+.fsecure p{margin:0 0 10px}
+.fsecure p:last-child{margin:0}
+.faq{padding:12px 0;border-bottom:1px solid var(--line)}
+.faq:first-of-type{padding-top:4px}
+.faq h4{margin:0 0 4px;font-size:17px}
+.faq p{margin:0}
+@media(max-width:800px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .panel{margin-top:22px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
 .panel .kick{color:var(--berry);font-weight:800;font-size:15px}
 .panel h2{font-size:clamp(36px,4.5vw,52px);margin:2px 0 8px}
@@ -337,7 +352,8 @@ const DAYS = [
   does:"Send posts and messages that families get by app, email or text, translated into their home language, with sign-ups and conference scheduling.",
   why:"Pick it over personal email: automatic translation, one record of communication, and families choose how they're reached.",
   steps:["Start a new post to your class.","Add a photo and schedule it to send later.","Check delivery stats once it has gone out."],
-  chal:"Schedule a winter break post to your families."},
+  chal:"Schedule a winter break post to your families.",
+  feature:{"kick": "New and improved", "h": "Printing at Pal-Mac", "img": "printing-at-pal-mac.webp", "alt": "Printing at Pal-Mac in three steps: 1, send your job by choosing Pal-Mac PaperCut Queue in your print dialog. 2, swipe your district ID badge at any Toshiba copier in the district; the first swipe only, enter your district email address and password. 3, release your job by selecting it, choosing any finishing options, and releasing it. No more codes, more reliable printing: use your badge to pick up your print job at any Toshiba copier in the district.", "steps": ["Send your document to the Pal-Mac PaperCut Queue.", "Swipe your district ID badge at any Toshiba copier. The first time only, you'll enter your district Google email and password to link your badge.", "Select your job, choose any finishing options, and release it."], "done": "That's it. No more print codes.", "secure": ["With our new PaperCut system, your print jobs are held securely in a digital queue until you arrive at the copier to release them. This ensures that sensitive documents remain confidential and are only printed when you are right there to collect them.", "We know some roles and locations have unique printing needs, and we will be working closely with building administrators to ensure those requirements are met."], "faqs": [["Why now?", "DirectPrint (now Coreza Print) hasn't been as reliable as we'd like, and many of our Xerox leases end in December. It's the right time to move to a system that's easier to use and gives you more places to pick up your prints."], ["Will the new copiers be more reliable?", "They're still copiers, so they'll occasionally jam and will need routine maintenance and repairs. And if one needs attention, you can pick up your print job at another. That said, Toshiba's managed print services have a strong track record. The majority of districts in our region use them, and they came highly recommended."], ["Can I print in one building and pick up in another?", "Yes. Your job waits in the queue until you release it at any Toshiba copier in the district. If your usual copier is busy or being serviced, just head to another one. No need to resend."], ["What about my classroom or office printer?", "You can keep using your current printer through the end of this school year. Over the summer, we will officially retire our older HP 1606 printers, as they have reached the end of their service life and are no longer supported or easily maintained by our team."]]}},
  {p:"GoGuardian",date:"2026-12-22",grade:"Grades 3–12",slug:"goguardian",
   is:"Our virtual classroom management platform for student Chromebooks.",
   does:"See student screens live, open or close tabs, send messages and set Scenes that limit browsing to approved sites.",
@@ -402,6 +418,7 @@ let vPick=1;try{const s=localStorage.getItem("tt26-band");if(s!==null)vPick=+s}c
 const label=d=>d.door||d.p;
 const linkBtns=ls=>`<div class="btns">${ls.map(([t,u])=>`<a class="btn ghost" href="${esc(u)}">${esc(t)}</a>`).join("")}</div>`;
 const xcard=(c,cls,kick)=>`<div class="xcard ${cls}"><div class="xk">${esc(c.kick||kick)}${c.badge?` <span class="free">${esc(c.badge)}</span>`:""}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p>${c.list?`<${c.ol?"ol":"ul"}>${c.list.map(x=>`<li>${esc(x)}</li>`).join("")}</${c.ol?"ol":"ul"}>`:""}${linkBtns(c.links)}</div>`;
+const featureBlock=d=>{const x=d.feature;if(!x)return"";return `<section class="feature"><div class="fhead"><div class="xk">${esc(x.kick)}</div><h2>${esc(x.h)}</h2></div><img class="fimg" src="${esc(x.img)}" alt="${esc(x.alt)}" width="1200" height="677" loading="lazy"><div class="fcols"><div><h3>How you'll print</h3><ol class="fsteps">${x.steps.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><p class="fdone">${esc(x.done)}</p><div class="fsecure"><h3>Secure by design</h3>${x.secure.map(t=>`<p>${esc(t)}</p>`).join("")}</div></div><div><h3>Frequently asked questions</h3>${x.faqs.map(([q,a])=>`<div class="faq"><h4>${esc(q)}</h4><p>${esc(a)}</p></div>`).join("")}</div></div></section>`};
 const extras=d=>d.grow?`<div class="extra">${xcard(d.grow,"cert","Level up")}</div>`:"";
 const tipCards=d=>d.tips?`<div class="extra">${d.tips.map(t=>xcard(t,"tip","HiJinx tip")).join("")}</div>`:"";
 const lockIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -421,7 +438,7 @@ const drawPanel=()=>{const day=DAYS[cur],d=day.variants?{...day,...day.variants[
  <div class="trio"><div><h3>What it does</h3><p>${esc(d.does)}</p></div><div><h3>Why pick it</h3><p>${esc(d.why)}</p></div></div>
  <div class="btns" style="margin-top:18px">${links}</div>${extras(d)}</div>
  <aside class="side"><h3>Pull it off in 3 steps</h3><ol>${d.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${tipCards(d)}
- <div class="btns" style="margin-top:14px"><button class="btn ghost" type="button" id="prev" ${cur===0?"disabled":""}>Previous day</button><button class="btn ghost" type="button" id="next" ${cur===11?"disabled":""}>Next day</button></div></aside>`;
+ <div class="btns" style="margin-top:14px"><button class="btn ghost" type="button" id="prev" ${cur===0?"disabled":""}>Previous day</button><button class="btn ghost" type="button" id="next" ${cur===11?"disabled":""}>Next day</button></div></aside>${featureBlock(d)}`;
  document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);
  panel.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{vPick=+b.dataset.v;try{localStorage.setItem("tt26-band",vPick)}catch(e){}drawPanel()});};
 const go=(i,scroll=true)=>{cur=Math.min(11,Math.max(0,i));drawDoors();drawPanel();try{history.replaceState(null,"","#day-"+(cur+1))}catch(e){}if(scroll)panel.scrollIntoView({behavior:"smooth",block:"nearest"})};
