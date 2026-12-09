@@ -70,7 +70,7 @@ a{color:var(--blue)}
 .xcard.cert{background:var(--ice);border-color:transparent}
 .xcard.tip{background:var(--card)}
 .xcard p{margin:0 0 10px}
-.xcard ul{margin:0 0 12px;padding-left:20px}
+.xcard ul,.xcard ol{margin:0 0 12px;padding-left:20px}
 .xcard li{margin-bottom:4px}
 .xcard .btn{min-height:40px;font-size:14px;padding:0 14px}
 .xk{font-weight:800;font-size:14px;color:var(--berry);margin-bottom:2px}
@@ -319,12 +319,13 @@ const DAYS = [
   steps:["Click Join Edpuzzle Pro in the box on this page.","Sign up or log in with your school email. New accounts, check your email to verify your account.","Start with something you already have and click +Add New to create your next lesson. A video, slide deck, quiz or reading activity becomes an interactive assignment in minutes."],
   chal:"Build one Edpuzzle with three embedded questions.",
   grow:{kick:"Our Pro subscription",badge:"Pro",h:"You have access to Edpuzzle Pro!",p:"Get set up to turn any video, quiz, reading or slide deck into a lesson that shows you exactly what stuck for your students. Join our district's Pro network with your school email, then follow the 3 steps.",list:["Already using Edpuzzle with your school email? You're connected. Nothing to do."],links:[["Join Edpuzzle Pro","https://edpuzzle.com/schools/join/network/du7nab"]]}},
- {p:"Google NotebookLM",date:"2026-12-18",grade:"Staff first",slug:"google-notebook-lm",
-  is:"Google's AI research assistant that works only from the sources you give it.",
+ {p:"Google Gemini Notebook",date:"2026-12-18",grade:"Staff first",slug:"google-notebook-lm",link:"https://www.youtube.com/watch?v=rq7cWSqCPmM",linkLabel:"Full Google Gemini Notebook training",
+  is:"Google's AI research assistant (formerly NotebookLM) that works only from the sources you give it.",
   does:"Upload documents, slides or links, then ask questions, make study guides and FAQs, or generate an audio overview. Answers cite your sources.",
   why:"Pick it over a general chatbot when accuracy matters: it stays grounded in your materials and shows where each answer came from. Follow district guidance for student use.",
   steps:["Create a notebook and add a unit plan or reading.","Ask it for a study guide or key vocabulary list.","Click a citation number to check the source passage."],
-  chal:"Create a notebook from one unit and generate a study guide."},
+  chal:"Create a notebook from one unit and generate a study guide.",
+  tips:[{kick:"Bonus badge",ol:true,h:"🏅 Earn your badge",p:"Ready to add the Introduction to Gemini Notebook badge to your profile?",list:["Head to the Introduction to Gemini Notebook session.","Click Start Learning to review the full on-demand course materials.","Complete the short session quiz to secure your badge. On question 4, enter Google Trainer ID 4071."],links:[["Open the Gemini Notebook session","https://goo.gle/ges2"]]}]},
  {p:"Texthelp PDF Reader",date:"2026-12-18",grade:"All grades",slug:"text-help-pdf-reader",
   is:"Texthelp's PDF reader (now called OrbitNote), which makes PDFs readable and markable for every learner.",
   does:"Reads text aloud, lets students highlight and annotate, and helps with digital and scanned PDFs.",
@@ -399,7 +400,7 @@ let cur=(()=>{const t=DAYS.findIndex(d=>d.date===todayStr);if(t>=0)return t;let 
 let vPick=1;try{const s=localStorage.getItem("tt26-band");if(s!==null)vPick=+s}catch(e){}
 const label=d=>d.door||d.p;
 const linkBtns=ls=>`<div class="btns">${ls.map(([t,u])=>`<a class="btn ghost" href="${esc(u)}">${esc(t)}</a>`).join("")}</div>`;
-const xcard=(c,cls,kick)=>`<div class="xcard ${cls}"><div class="xk">${esc(c.kick||kick)}${c.badge?` <span class="free">${esc(c.badge)}</span>`:""}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p>${c.list?`<ul>${c.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${linkBtns(c.links)}</div>`;
+const xcard=(c,cls,kick)=>`<div class="xcard ${cls}"><div class="xk">${esc(c.kick||kick)}${c.badge?` <span class="free">${esc(c.badge)}</span>`:""}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p>${c.list?`<${c.ol?"ol":"ul"}>${c.list.map(x=>`<li>${esc(x)}</li>`).join("")}</${c.ol?"ol":"ul"}>`:""}${linkBtns(c.links)}</div>`;
 const extras=d=>d.grow?`<div class="extra">${xcard(d.grow,"cert","Level up")}</div>`:"";
 const tipCards=d=>d.tips?`<div class="extra">${d.tips.map(t=>xcard(t,"tip","HiJinx tip")).join("")}</div>`:"";
 const lockIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
