@@ -173,7 +173,7 @@ footer a{color:#fff}
 <section class="band" id="days">
   <div class="wrap">
     <div class="head">
-      <div><h2>Pick a door, any door</h2><p>Behind every door is a tool we support, rigged with a quick tutorial. Every door opens Thursday morning, so you can work through them at your own pace. Finish any challenge and enter that day's drawing right away. We still spin each day's wheel on its date.</p></div>
+      <div><h2>Pick a door, any door</h2><p>Behind every door is a tool we support, rigged with a quick tutorial. Every door is open, so you can work through them at your own pace. Finish any challenge and enter that day's drawing right away. We still spin each day's wheel on its date.</p></div>
     </div>
     <div class="doors" id="doors"></div>
     <article class="panel" id="panel" aria-live="polite"></article>
@@ -385,7 +385,8 @@ sc.innerHTML=svg;
 const doorsEl=document.getElementById("doors"),panel=document.getElementById("panel");
 const PREVIEW=/preview/.test(location.hash);
 const state=i=>DAYS[i].date>todayStr?"locked":DAYS[i].date===todayStr?"today":"past";
-const ALL_OPEN_FROM="2026-12-10"; // every door opens on this date
+const ALL_OPEN_FROM="2026-12-09"; // every door opens on this date
+const ENTRIES_OPEN_FROM="2026-12-10"; // every entry form opens on this date
 const isOpen=i=>PREVIEW||todayStr>=ALL_OPEN_FROM||state(i)!=="locked";
 let cur=(()=>{const t=DAYS.findIndex(d=>d.date===todayStr);if(t>=0)return t;let last=0;DAYS.forEach((d,i)=>{if(d.date<todayStr)last=i});return last})();
 let vPick=1;try{const s=localStorage.getItem("tt26-band");if(s!==null)vPick=+s}catch(e){}
@@ -401,7 +402,7 @@ const drawPanel=()=>{const day=DAYS[cur],d=day.variants?{...day,...day.variants[
  if(!isOpen(cur)){panel.innerHTML=`<div class="lockedp"><div class="kick">Day ${cur+1} · ${fmt(d.date)}</div><div class="bigLock">${lockIcon}</div><h2>No peeking!</h2><p class="lede">This door is still booby-trapped. It swings open on <b>${fmt(d.date)}</b> with a new tutorial, a new challenge and a new shot at the prize wheel.</p>${nav}</div>`;
   document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);return}
  const st=state(cur),form=(FORMS[cur]||"").trim();
- const early=st==="locked"&&todayStr>=ALL_OPEN_FROM;
+ const early=st==="locked"&&todayStr>=ENTRIES_OPEN_FROM;
  const entry=(st==="today"||early)?(form?`<a class="btn red" href="${esc(form)}">${st==="today"?"Enter today's drawing":"Enter the Day "+(cur+1)+" drawing"}</a>`:`<button class="btn red" type="button" disabled>Entry form coming soon</button>`):st==="past"?`<button class="btn red" type="button" disabled>Entries closed for Day ${cur+1}</button>`:`<button class="btn red" type="button" disabled>Entries open ${fmt(d.date)}</button>`;
  const tabs=day.variants?`<p class="note">${esc(day.note)}</p><div class="seg" role="group" aria-label="Choose your grade band">${day.variants.map((v,j)=>`<button type="button" data-v="${j}" aria-pressed="${j===vPick}">${esc(v.tab)}<small>${esc(v.p)}</small></button>`).join("")}</div>`:"";
  const links=`<a class="btn ghost" href="${esc(d.link||T+d.slug)}">${esc(d.linkLabel||"Full "+d.p+" training")}</a>${d.extra?`<a class="btn ghost" href="${esc(d.extra)}">${esc(d.extraLabel)}</a>`:""}`;
