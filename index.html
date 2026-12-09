@@ -173,7 +173,7 @@ footer a{color:#fff}
 <section class="band" id="days">
   <div class="wrap">
     <div class="head">
-      <div><h2>Pick a door, any door</h2><p>Behind every door is a tool we support, rigged with a quick tutorial. A new door unlocks each school day, and doors you missed stay open so you can sneak back and catch up.</p></div>
+      <div><h2>Pick a door, any door</h2><p>Behind every door is a tool we support, rigged with a quick tutorial. Every door opens Thursday morning, so you can work through them at your own pace. Each day's prize drawing opens on its date.</p></div>
     </div>
     <div class="doors" id="doors"></div>
     <article class="panel" id="panel" aria-live="polite"></article>
@@ -385,7 +385,8 @@ sc.innerHTML=svg;
 const doorsEl=document.getElementById("doors"),panel=document.getElementById("panel");
 const PREVIEW=/preview/.test(location.hash);
 const state=i=>DAYS[i].date>todayStr?"locked":DAYS[i].date===todayStr?"today":"past";
-const isOpen=i=>PREVIEW||state(i)!=="locked";
+const ALL_OPEN_FROM="2026-12-10"; // every door opens on this date
+const isOpen=i=>PREVIEW||todayStr>=ALL_OPEN_FROM||state(i)!=="locked";
 let cur=(()=>{const t=DAYS.findIndex(d=>d.date===todayStr);if(t>=0)return t;let last=0;DAYS.forEach((d,i)=>{if(d.date<todayStr)last=i});return last})();
 let vPick=1;try{const s=localStorage.getItem("tt26-band");if(s!==null)vPick=+s}catch(e){}
 const label=d=>d.door||d.p;
