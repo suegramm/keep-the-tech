@@ -277,7 +277,7 @@ const FORMS = [
 const T = "https://sites.google.com/palmaccsd.org/innovationresources/training-resources/";
 const DAYS = [
  {door:"Classroom or Seesaw",date:"2026-12-10",note:"Choose the platform for the grade you teach. Both count for today's drawing.",variants:[
-  {tab:"I teach PreK–2",p:"Seesaw",grade:"PreK–2",slug:"seesaw",
+  {tab:"I teach PreK–2",p:"Seesaw",reopen:true,grade:"PreK–2",slug:"seesaw",
   is:"Our learning management system for PreK–2: a digital learning journal built for our youngest learners.",
   does:"Students draw, record their voice, take photos and video to show learning. Families see the work and can leave comments.",
   why:"It fits early grades better than Classroom: students who can't type yet can still respond, and families get a window into the classroom.",
@@ -433,7 +433,7 @@ const drawPanel=()=>{const day=DAYS[cur],d=day.variants?{...day,...day.variants[
   document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);return}
  const st=state(cur),form=(FORMS[cur]||"").trim();
  const early=st==="locked"&&todayStr>=ENTRIES_OPEN_FROM;
- const entry=(st==="today"||early)?(form?`<a class="btn red" href="${esc(form)}">${st==="today"?"Enter today's drawing":"Enter the Day "+(cur+1)+" drawing"}</a>`:`<button class="btn red" type="button" disabled>Entry form coming soon</button>`):st==="past"?`<button class="btn red" type="button" disabled>Entries closed for Day ${cur+1}</button>`:`<button class="btn red" type="button" disabled>Entries open ${fmt(d.date)}</button>`;
+ const entry=(st==="today"||early)?(form?`<a class="btn red" href="${esc(form)}">${st==="today"?"Enter today's drawing":"Enter the Day "+(cur+1)+" drawing"}</a>`:`<button class="btn red" type="button" disabled>Entry form coming soon</button>`):st==="past"&&d.reopen&&form?`<a class="btn red" href="${esc(form)}">Enter the Day ${cur+1} drawing</a>`:st==="past"?`<button class="btn red" type="button" disabled>Entries closed for Day ${cur+1}</button>`:`<button class="btn red" type="button" disabled>Entries open ${fmt(d.date)}</button>`;
  const tabs=day.variants?`<p class="note">${esc(day.note)}</p><div class="seg" role="group" aria-label="Choose your grade band">${day.variants.map((v,j)=>`<button type="button" data-v="${j}" aria-pressed="${j===vPick}">${esc(v.tab)}<small>${esc(v.p)}</small></button>`).join("")}</div>`:"";
  const links=`<a class="btn ghost" href="${esc(d.link||T+d.slug)}">${esc(d.linkLabel||"Full "+d.p+" training")}</a>${d.extra?`<a class="btn ghost" href="${esc(d.extra)}">${esc(d.extraLabel)}</a>`:""}`;
  panel.innerHTML=`<header class="phead"><div class="kick">Day ${cur+1} · ${fmt(d.date)} · ${esc(d.grade)}</div>${tabs}<h2>${esc(d.p)}</h2></header>
