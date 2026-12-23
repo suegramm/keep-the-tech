@@ -146,6 +146,8 @@ textarea{min-height:170px;resize:vertical}
 .board{list-style:none;padding:0;margin:6px 0 0}
 .board li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
 .board .dn{font-weight:800;white-space:nowrap}
+.board li.grand{background:var(--ice);border-radius:12px;border-bottom:0;padding:12px 12px;margin-bottom:6px}
+.board li.grand .dn,.board li.grand .wn{color:var(--blue)}
 .board .pr{color:var(--soft);font-size:14px}
 .board .wn{font-weight:800;color:var(--blue);text-align:right}
 .board .wait{color:var(--soft);font-size:14px;text-align:right;white-space:nowrap}
@@ -257,6 +259,7 @@ const WINNERS = [
   "Dawn Stanziano", // Day 11 - GoGuardian (Tue, Dec 22)
   "Angie Hoven"  // Day 12 - ClassLink (Wed, Dec 23)
 ];
+const GRAND = ["Hannah Dentel-Colf","McKenna Miller","Patrick Brown"]; // grand prize winners
 /* ===== end of winners ===== */
 /* ===== ENTRY FORMS: paste each day's Google Form link between the quotes ===== */
 const FORMS = [
@@ -459,8 +462,8 @@ const drawWheel=()=>{const n=DAYS.map((d,i)=>"Day "+(i+1)),W=cv.width,R=W/2-10,s
   ctx.save();ctx.rotate(a+seg/2);ctx.fillStyle="#fff";ctx.textAlign="right";ctx.textBaseline="middle";ctx.font="800 44px Nunito, sans-serif";ctx.fillText(nm,R-28,0);ctx.restore()});
  ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.lineWidth=12;ctx.strokeStyle="#fff";ctx.stroke();ctx.restore()};
 const won=WINNERS.map(w=>String(w||"").split("/").map(x=>x.trim()).filter(Boolean));
-wl.innerHTML=DAYS.map((d,i)=>`<li><span class="dn">Day ${i+1}</span><span class="pr">${esc(label(d))}</span>${won[i].length?`<span class="wn">${won[i].map(esc).join("<br>")}</span>`:`<span class="wait">${fmt(d.date)}</span>`}</li>`).join("");
-const c=won.flat().length;bst.textContent=c?`${c} ${c===1?"prize":"prizes"} awarded so far.`:"No winners yet. The first spin is Thu, Dec 10.";
+wl.innerHTML=(GRAND.length?`<li class="grand"><span class="dn">Grand</span><span class="pr">Grand prize winners</span><span class="wn">${GRAND.map(esc).join("<br>")}</span></li>`:"")+DAYS.map((d,i)=>`<li><span class="dn">Day ${i+1}</span><span class="pr">${esc(label(d))}</span>${won[i].length?`<span class="wn">${won[i].map(esc).join("<br>")}</span>`:`<span class="wait">${fmt(d.date)}</span>`}</li>`).join("");
+const c=won.flat().length+GRAND.length;bst.textContent=c?`${c} ${c===1?"prize":"prizes"} awarded so far.`:"No winners yet. The first spin is Thu, Dec 10.";
 drawWheel();document.fonts?.ready.then(drawWheel);
 }
 </script>
